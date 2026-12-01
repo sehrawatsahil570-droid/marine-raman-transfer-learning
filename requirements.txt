@@ -1,0 +1,8 @@
+# Python 3.15. TensorFlow has no 3.15 build, so the model uses PyTorch.
+torch>=2.15
+scikit-learn>=1.9
+numpy>=2.5
+pandas
+matplotlib
+jupyter
+certifi

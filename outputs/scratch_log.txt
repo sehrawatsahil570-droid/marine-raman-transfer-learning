@@ -1,0 +1,5 @@
+resnet_scratch_frac0.05      accuracy 0.801 ± 0.022 | macro F1 0.796 ± 0.016 | 36s
+resnet_scratch_frac0.1       accuracy 0.882 ± 0.025 | macro F1 0.878 ± 0.025 | 59s
+resnet_scratch_frac0.25      accuracy 0.963 ± 0.009 | macro F1 0.962 ± 0.009 | 214s
+resnet_scratch_frac0.5       accuracy 0.980 ± 0.008 | macro F1 0.979 ± 0.009 | 534s
+resnet_scratch_frac1.0       accuracy 0.991 ± 0.007 | macro F1 0.991 ± 0.007 | 806s

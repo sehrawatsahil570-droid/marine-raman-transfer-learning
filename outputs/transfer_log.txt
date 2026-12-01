@@ -1,0 +1,10 @@
+transfer_probe_frac0.05      accuracy 0.727 ± 0.050 | macro F1 0.692 ± 0.060 | 47s
+transfer_finetune_frac0.05   accuracy 0.857 ± 0.016 | macro F1 0.847 ± 0.017 | 47s
+transfer_probe_frac0.1       accuracy 0.810 ± 0.028 | macro F1 0.796 ± 0.030 | 69s
+transfer_finetune_frac0.1    accuracy 0.923 ± 0.021 | macro F1 0.917 ± 0.021 | 69s
+transfer_probe_frac0.25      accuracy 0.876 ± 0.030 | macro F1 0.867 ± 0.032 | 189s
+transfer_finetune_frac0.25   accuracy 0.964 ± 0.011 | macro F1 0.962 ± 0.012 | 189s
+transfer_probe_frac0.5       accuracy 0.876 ± 0.033 | macro F1 0.867 ± 0.037 | 301s
+transfer_finetune_frac0.5    accuracy 0.976 ± 0.010 | macro F1 0.975 ± 0.010 | 301s
+transfer_probe_frac1.0       accuracy 0.902 ± 0.035 | macro F1 0.895 ± 0.038 | 663s
+transfer_finetune_frac1.0    accuracy 0.994 ± 0.004 | macro F1 0.994 ± 0.004 | 663s
