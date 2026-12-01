@@ -20,12 +20,9 @@ from evaluation import FRACTIONS, OUTPUT_DIR, RESULTS_DIR, get_folds, latest_res
 from models import ResNet1D
 
 FIG_DIR = OUTPUT_DIR / "figures"
-METHODS = [  # (result name, label, colour): fixed categorical order
-    ("pca_svm", "PCA + SVM", "#257de0"),
-    ("logreg", "Logistic regression", "#f47230"),
-    ("resnet_scratch", "ResNet, from scratch", "#00b894"),
-    ("transfer_probe", "Transfer, frozen backbone", "#f2a600"),
-    ("transfer_finetune", "Transfer, fine-tuned", "#ee7fac"),
+METHODS = [  # (result name, label, colour): the two methods compared
+    ("resnet_scratch", "ResNet from scratch", "#9a9a9a"),
+    ("transfer_finetune", "ResNet with transfer learning", "#257de0"),
 ]
 # Raman bands commonly assigned in microbial spectra (for annotating importance)
 BANDS = {785: "nucleic acids", 1003: "phenylalanine", 1125: "C–C / C–N stretch",
@@ -78,11 +75,17 @@ def write_tables(res, sizes):
     for name, label, _ in METHODS:
         cells = [pm(res[(name, f)]["summary"]["macro_f1"]) if (name, f) in res else "–" for f in FRACTIONS]
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    lines += ["", "## Data efficiency: accuracy vs training-set size", "",
+              "| Method | " + " | ".join(f"{int(f * 100)}%" for f in FRACTIONS) + " |",
+              "|---|" + "---|" * len(FRACTIONS)]
+    for name, label, _ in METHODS:
+        cells = [pm(res[(name, f)]["summary"]["accuracy"]) if (name, f) in res else "–" for f in FRACTIONS]
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
 
     rob = RESULTS_DIR / "robustness_blocked_cv.json"
     if rob.exists():
         r = json.loads(rob.read_text())
-        lines += ["", "## Robustness: random vs blocked folds (macro F1)", "",
+        lines += ["", "## Leakage check: random vs blocked folds (macro F1, simple classifiers used only as a probe)", "",
                   f"Nearest neighbour of a spectrum is an adjacent row for {r['nn_adjacent_fraction']:.1%} of spectra.", "",
                   "| Model | Random folds | Blocked folds |", "|---|---|---|"]
         for m in ("pca_svm", "logreg"):
@@ -128,7 +131,7 @@ def plot_data_efficiency(res, sizes):
 
 
 def plot_confusions(res, frac):
-    names = [m for m in METHODS if m[0] in ("pca_svm", "resnet_scratch", "transfer_finetune") and (m[0], frac) in res]
+    names = [m for m in METHODS if (m[0], frac) in res]
     fig, axes = plt.subplots(1, len(names), figsize=(4.4 * len(names), 4.4))
     axes = np.atleast_1d(axes)
     for ax, (name, label, _) in zip(axes, names):
