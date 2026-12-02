@@ -1,5 +1,7 @@
 # Identifying marine pathogens from Raman spectra with transfer learning
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sehrawatsahil570-droid/marine-raman-transfer-learning/blob/main/notebooks/colab_demo.ipynb) — run the demo in your browser, no installation needed.
+
 Given one Raman spectrum, predict which of 8 bacterial/yeast strains isolated from the marine worm *Urechis unicinctus* it came from. Two methods are compared:
 
 1. **1D ResNet from scratch**, trained only on the marine spectra.
@@ -63,6 +65,17 @@ source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+**Quick demo (seconds, uses the saved trained models):**
+
+```bash
+python src/demo.py                # accuracy of both methods + 5 random test spectra
+python src/demo.py --index 523    # classify one specific spectrum (0-1137)
+python src/demo.py --show         # also open the plot window
+python src/demo.py --train-demo   # watch the ResNet train for 10 epochs (~10 s)
+```
+
+The trained models are included in `outputs/models/`, so the demo works right after cloning.
+
 **Data.**
 - The marine CSV downloads itself on first use.
 - For Bacteria-ID, download `X_reference.npy`, `y_reference.npy`, `X_test.npy`, `y_test.npy` and `wavenumbers.npy` from the [Bacteria-ID data folder](https://www.dropbox.com/sh/gmgduvzyl5tken6/AABtSWXWPjoUBkKyC2e7Ag6Da?dl=0) (linked from [csho33/bacteria-ID](https://github.com/csho33/bacteria-ID)) into `data/`.
@@ -89,6 +102,7 @@ Every run is saved to `outputs/results/<method>_<timestamp>.json` with its setti
 ```
 data/                   datasets (not in git)
 notebooks/01_eda.ipynb  exploratory analysis of both datasets
+notebooks/colab_demo.ipynb  one-click demo for Google Colab
 src/
   data.py               loading, shared wavenumber grid, SNV
   evaluation.py         folds, validation split, metrics, result saving
@@ -98,6 +112,7 @@ src/
   deep_cv.py            scratch / transfer experiments
   robustness.py         leakage check
   analyze.py            tables and figures
+  demo.py               quick demo with the trained models
 outputs/                results JSON, figures, folds, logs
 ```
 

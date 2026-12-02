@@ -35,6 +35,7 @@ def load_marine(data_dir: Path = DATA_DIR):
     csv_path = Path(data_dir) / MARINE_CSV.name
     if not csv_path.exists():
         print(f"Downloading marine dataset to {csv_path} ...")
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
         # certifi's CA bundle: python.org builds on macOS lack system certificates
         ctx = ssl.create_default_context(cafile=certifi.where())
         with urllib.request.urlopen(MARINE_URL, context=ctx) as r:

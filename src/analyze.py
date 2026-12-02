@@ -167,7 +167,7 @@ def plot_per_class(res, frac):
     ax.set_xticks(range(8), MARINE_CLASS_NAMES)
     ax.set_ylabel("F1 (mean over folds)")
     lo = min(min(res[(m[0], frac)]["summary"]["per_class_f1"]["mean"]) for m in present)
-    ax.set_ylim(max(0, lo - 0.1), 1.0)
+    ax.set_ylim(0, 1.02)
     ax.grid(axis="x", visible=False)
     ax.set_title(f"Per-strain F1 with {int(frac * 100)}% training data")
     ax.legend(frameon=False, fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.1))
